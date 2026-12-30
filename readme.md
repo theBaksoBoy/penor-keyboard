@@ -74,8 +74,8 @@ The following files will be found in case/models/
 10. Do a happy little dance (IMPORTANT! Only do this if the keyboard works correctly).
 
 ## Compiling firmwre (not needed if you just use the qmk_firmware/keyboards/penor/penor_default.uf2 file)
-1. Use QMK Firmware 0.23.7. Different versions might work, however it should for sure work on this version.
+1. Note that this project was last compiled with QMK Firmware 0.34.4. If any future (or past) versions of the firmware don't work then it's probably due to the syntax and other stuff having changed.
 2. copy over the directory qmk_firmware/... to the directory where your qmk_firmware is located, making it so that the penor/... is inside of your qmk_firmware/keyboards.
 3. Make sure that your working directory in the terminal is the qmk_firmware directory, and then run the command
 
-    make penor:default
+    qmk compile -kb penor -km default

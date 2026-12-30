@@ -63,7 +63,7 @@ bool ignore_next_key_release = false; // thing needed to make mouse keys able to
 
 int auto_clicker_click_count = 0; // if 0 then don't click. if > 0 then click and decrement value. if < 0 then keep clicking endlessly
 uint16_t auto_clicker_timer = 0;
-unsigned int auto_clicker_button = 1; // what mouse button should the auto clicker use? 1 == KC_BTN1, 2 == KC_BTN2, 3 == KC_BTN3
+unsigned int auto_clicker_button = 1; // what mouse button should the auto clicker use? 1 == MS_BTN1, 2 == MS_BTN2, 3 == MS_BTN3
 #define AUTO_CLICKER_MILLISECONDS_PER_CLICK 34 // 30 clicks per second
 
 bool unicode_mode = false; // when true your key presses get recorded, and then converted into a unicode character if a valid match exists
@@ -173,8 +173,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      *                └─────┴─────┴─────┴─────┘     └─────┴─────┴─────┴─────┘
      */
     [_NAV] = LAYOUT(
-        KC_ESC, KC_WH_U, KC_HOME, KC_UP, KC_END, KC_PGUP, _______, KC_INS, _______, _______, CK_MACRO_RECORD, CK_MACRO_DELAY,
-        _______, KC_WH_D, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, _______, KC_DEL, CK_KEY_MULTIPLICATION, SE_DOT, CK_MACRO_PLAY, CK_STENO_TOGGLE,
+        KC_ESC, MS_WHLU, KC_HOME, KC_UP, KC_END, KC_PGUP, _______, KC_INS, _______, _______, CK_MACRO_RECORD, CK_MACRO_DELAY,
+        _______, MS_WHLD, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, _______, KC_DEL, CK_KEY_MULTIPLICATION, SE_DOT, CK_MACRO_PLAY, CK_STENO_TOGGLE,
         _______, SE_1, SE_2, SE_3, SE_4, SE_5, SE_6, SE_7, SE_8, SE_9, SE_0, _______,
         _______, _______, _______, _______, _______, _______, _______, _______),
 
@@ -192,8 +192,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      *                └─────┴─────┴─────┴─────┘     └─────┴─────┴─────┴─────┘
      */
     [_MOUSE] = LAYOUT(
-        _______, KC_WH_U, KC_BTN4, KC_MS_U, KC_BTN5, KC_PGUP, TG(_GAMING), KC_PSCR, KC_SCRL, KC_PAUS, CK_UNICODE_MODE, _______,
-        KC_LSFT, KC_WH_D, KC_MS_L, KC_MS_D, KC_MS_R, KC_PGDN, _______, KC_BTN1, KC_BTN2, KC_BTN3, _______, KC_F12,
+        _______, MS_WHLU, MS_BTN4, MS_UP, MS_BTN5, KC_PGUP, TG(_GAMING), KC_PSCR, KC_SCRL, KC_PAUS, CK_UNICODE_MODE, _______,
+        KC_LSFT, MS_WHLD, MS_LEFT, MS_DOWN, MS_RGHT, KC_PGDN, _______, MS_BTN1, MS_BTN2, MS_BTN3, _______, KC_F12,
         KC_LCTL, KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, KC_F11,
         _______, _______, _______, _______, _______, _______, _______, _______),
 
@@ -211,16 +211,16 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      *                └─────┴─────┴─────┴─────┘     └─────┴─────┴─────┴─────┘
      */
     [_STENO] = LAYOUT(
-        _______, SE_Q, SE_W, SE_E, SE_R, SE_T, SE_Y, SE_U, SE_I, SE_O, SE_P, SE_Z,
-        _______, SE_A, SE_S, SE_D, SE_F, SE_G, SE_H, SE_J, SE_K, SE_L, SE_X, SE_B,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
-                          _______, _______, SE_C, SE_V, SE_N, SE_M, CK_STENO_TOGGLE, _______),
+        XXXXXXX, SE_Q, SE_W, SE_E, SE_R, SE_T, SE_Y, SE_U, SE_I, SE_O, SE_P, SE_Z,
+        XXXXXXX, SE_A, SE_S, SE_D, SE_F, SE_G, SE_H, SE_J, SE_K, SE_L, SE_X, SE_B,
+        XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+                          XXXXXXX, XXXXXXX, SE_C, SE_V, SE_N, SE_M, CK_STENO_TOGGLE, XXXXXXX),
 
 
     // ────────────────────────────────────────────────────────────────────────────────────────────
     /* WORD
      *             ┌─────┬─────┬─────┬─────┐           ┌─────┬─────┬─────┬─────┐
-     * ┌─────┬─────┤with │from │ \re │ 't  │           │when │about│ but │ould ├─────┬─────┐
+     * ┌─────┬─────┤with │from │ 're │ 't  │           │when │about│ but │ould ├─────┬─────┐
      * │     │which├─────┼─────┼─────┼─────┤           ├─────┼─────┼─────┼─────┤just │     │
      * ├─────┼─────┤ 's  │ can │ the │that │           │have │ you │ for │ 'll ├─────┼─────┤
      * │     │ and ├─────┼─────┼─────┼─────┤           ├─────┼─────┼─────┼─────┤ I'm │     │
@@ -345,10 +345,10 @@ bool KeyMultiplicationModeLogic(uint16_t keycode) {
     if (IsIgnoredDuringRecording(keycode)) return true;
 
     // special logic for if it is a mouse button
-    if (keycode == KC_BTN1 || keycode == KC_BTN2 || keycode == KC_BTN3) {
-        if (keycode == KC_BTN1) auto_clicker_button = 1;
-        if (keycode == KC_BTN2) auto_clicker_button = 2;
-        if (keycode == KC_BTN3) auto_clicker_button = 3;
+    if (keycode == MS_BTN1 || keycode == MS_BTN2 || keycode == MS_BTN3) {
+        if (keycode == MS_BTN1) auto_clicker_button = 1;
+        if (keycode == MS_BTN2) auto_clicker_button = 2;
+        if (keycode == MS_BTN3) auto_clicker_button = 3;
 
         if (key_multiplication_count == 1) {
             // hold down the mouse button
@@ -547,9 +547,9 @@ void matrix_scan_user(void) {
 
     if (auto_clicker_click_count != 0 && timer_elapsed(auto_clicker_timer) >= AUTO_CLICKER_MILLISECONDS_PER_CLICK) {
         switch (auto_clicker_button) {
-            case 1: tap_code(KC_BTN1); break;
-            case 2: tap_code(KC_BTN2); break;
-            case 3: tap_code(KC_BTN3); break;
+            case 1: tap_code(MS_BTN1); break;
+            case 2: tap_code(MS_BTN2); break;
+            case 3: tap_code(MS_BTN3); break;
         }
         if (auto_clicker_click_count > 0)
             auto_clicker_click_count--;
@@ -619,7 +619,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             key_multiplication_count = 0;
             return false;
         }
-        if (keycode == KC_BTN1 || keycode == KC_BTN2 || keycode == KC_BTN3) {
+        if (keycode == MS_BTN1 || keycode == MS_BTN2 || keycode == MS_BTN3) {
             if (auto_clicker_click_count != 0) {
                 auto_clicker_click_count = 0;
                 return false;
@@ -706,7 +706,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
 
         // mouse warping stuff
-        if (keycode == KC_MS_U) {
+        if (keycode == MS_UP) {
             if (mouse_warping_timer_u_running) {
                 report_mouse_t mouse_report = {};
                 mouse_report.y = -127;
@@ -716,7 +716,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             mouse_warping_timer_u = timer_read();
             mouse_warping_timer_u_running = true;
         }
-        if (keycode == KC_MS_D) {
+        if (keycode == MS_DOWN) {
             if (mouse_warping_timer_d_running) {
                 report_mouse_t mouse_report = {};
                 mouse_report.y = 127;
@@ -726,7 +726,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             mouse_warping_timer_d = timer_read();
             mouse_warping_timer_d_running = true;
         }
-        if (keycode == KC_MS_L) {
+        if (keycode == MS_LEFT) {
             if (mouse_warping_timer_l_running) {
                 report_mouse_t mouse_report = {};
                 mouse_report.x = -127;
@@ -736,7 +736,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             mouse_warping_timer_l = timer_read();
             mouse_warping_timer_l_running = true;
         }
-        if (keycode == KC_MS_R) {
+        if (keycode == MS_RGHT) {
             if (mouse_warping_timer_r_running) {
                 report_mouse_t mouse_report = {};
                 mouse_report.x = 127;
@@ -795,10 +795,10 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     // store the held-down state of the keys used to control the mouse position
     // this is done after all the other key logic as it needs to detect if all mouse direction keys WERE held down when one gets released
     switch (keycode) {
-        case KC_MS_U: mouse_u_held = record->event.pressed; break;
-        case KC_MS_D: mouse_d_held = record->event.pressed; break;
-        case KC_MS_L: mouse_l_held = record->event.pressed; break;
-        case KC_MS_R: mouse_r_held = record->event.pressed; break;
+        case MS_UP: mouse_u_held = record->event.pressed; break;
+        case MS_DOWN: mouse_d_held = record->event.pressed; break;
+        case MS_LEFT: mouse_l_held = record->event.pressed; break;
+        case MS_RGHT: mouse_r_held = record->event.pressed; break;
     }
 
 
